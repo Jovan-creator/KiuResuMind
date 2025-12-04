@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NexResume AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class', // Enable class-based dark mode
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                dark: '#1e293b', // Dark Slate (Text)
+                soft: '#f8fafc', // Lightest Gray (Backgrounds)
+                surface: '#ffffff', // White (Cards)
+                blue: '#6366f1', // Indigo/Periwinkle Accent
+                glow: '#818cf8', // Soft Glow
+                cyan: '#06b6d4', // Cyan accent
+                purple: '#a855f7', // Purple accent
+                pink: '#ec4899', // Pink accent
+              }
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+            },
+            animation: {
+              'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'float': 'float 6s ease-in-out infinite',
+              'shimmer': 'shimmer 2s linear infinite',
+              'spin-slow': 'spin 10s linear infinite',
+              'gradient-x': 'gradient-x 15s ease infinite',
+              'gradient-flow': 'gradient-flow 20s ease infinite alternate',
+            },
+            keyframes: {
+              float: {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(-20px)' },
+              },
+              shimmer: {
+                '0%': { transform: 'translateX(-100%)' },
+                '100%': { transform: 'translateX(100%)' },
+              },
+              'gradient-x': {
+                '0%, 100%': {
+                    'background-size': '200% 200%',
+                    'background-position': 'left center'
+                },
+                '50%': {
+                    'background-size': '200% 200%',
+                    'background-position': 'right center'
+                },
+              },
+              'gradient-flow': {
+                '0%': { backgroundPosition: '0% 50%' },
+                '50%': { backgroundPosition: '100% 50%' },
+                '100%': { backgroundPosition: '0% 50%' },
+              }
+            }
+          },
+        },
+      }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+      body {
+        /* Base background color */
+        background-color: #f3e8ff;
+
+        /* 
+           Abstract Geometric Overlay + Pastel Gradient 
+           Layering multiple linear gradients with different angles and prime number sizes 
+           creates a "random", organic intersecting line pattern.
+        */
+        background-image: 
+            /* Layer 1: Steep Diagonal Lines (Low Opacity) */
+            linear-gradient(115deg, rgba(99, 102, 241, 0.08) 1px, transparent 1px),
+            /* Layer 2: Opposing Diagonal (Low Opacity) */
+            linear-gradient(25deg, rgba(168, 85, 247, 0.08) 1px, transparent 1px),
+            /* Layer 3: Vertical-ish scattered */
+            linear-gradient(90deg, rgba(236, 72, 153, 0.05) 1px, transparent 1px),
+            /* Layer 4: Horizontal-ish scattered */
+            linear-gradient(0deg, rgba(6, 182, 212, 0.05) 1px, transparent 1px),
+            /* Base Layer: Soft Pastel Gradient (Left Pink -> Right Blue) */
+            linear-gradient(to right, #ffe4e6 0%, #f3e8ff 50%, #dbeafe 100%);
+        
+        /* 
+           Using prime numbers for sizes prevents the pattern from repeating too often,
+           enhancing the "random/organic" feel.
+        */
+        background-size: 
+            53px 53px,    /* Layer 1 */
+            107px 107px,  /* Layer 2 */
+            233px 233px,  /* Layer 3 */
+            311px 311px,  /* Layer 4 */
+            200% 200%;    /* Base Gradient */
+
+        background-attachment: fixed;
+        /* Animate only the base gradient for the dreamy effect */
+        animation: gradient-flow 15s ease infinite alternate;
+        
+        color: #1e293b;
+        font-family: 'Inter', sans-serif;
+        overflow-x: hidden;
+        min-height: 100vh;
+        transition: background 0.8s ease, color 0.5s ease;
+      }
+
+      /* Dark Mode Override */
+      .dark body {
+        background-color: #0f172a;
+        background-image: 
+            /* Light lines on dark bg */
+            linear-gradient(115deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+            linear-gradient(25deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+            linear-gradient(to right, #0f172a 0%, #1e1b4b 50%, #172554 100%);
+            
+        color: #f1f5f9;
+      }
+      
+      /* Glassmorphism Utilities */
+      .glass-panel {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.6);
+      }
+      
+      .dark .glass-panel {
+        background: rgba(15, 23, 42, 0.4);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      
+      .glass-card {
+        background: rgba(255, 255, 255, 0.65);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.05);
+      }
+
+      .dark .glass-card {
+        background: rgba(30, 41, 59, 0.6);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.3);
+        color: #f8fafc;
+      }
+
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 4px;
+      }
+      .dark ::-webkit-scrollbar-thumb {
+        background: #475569;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #94a3b8;
+      }
+    </style>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
